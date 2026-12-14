@@ -3,9 +3,11 @@
 软件工程（嵌入式开发方向）在读本科生，2024.09–2028.06，河南财经政法大学。
 方向：**STM32 / FreeRTOS / Linux 嵌入式**，并用 Python 与 PyTorch 做边缘侧的 AI 能力验证。
 
+- 🌐 **在线版作品集**：<https://qcn7w6z5sncn.doubao.link/app/app_17kyrxn82dx>（含 4 个项目的结构示意图、实拍照片与飞控视频）
 - 📄 [作品集 PDF](./康立威-嵌入式作品集.pdf)（8 页，含系统框图与难点排查过程）
 - 📄 [简历 PDF](./康立威-简历-嵌入式.pdf)
 - 📦 [作品集源文件 .docx](./source/康立威-嵌入式作品集.docx)
+- ✉️ 邮箱：2681930197@qq.com
 
 ---
 
@@ -14,6 +16,10 @@
 把原本单线程轮询的门锁固件改造成 4 个任务协作：按键响应不再被 OLED 刷新卡住，两个任务共用 I2C 时也不再互相踩数据。
 
 ![门锁任务划分](./docs/01-智能门锁-FreeRTOS任务划分.png)
+
+| 整机联调台 | 门锁样机 | AS608 指纹模块标定 |
+| :---: | :---: | :---: |
+| ![联调台](./photos/lock-prototype.jpg) | ![样机](./photos/lock-assembled.jpg) | ![指纹模块](./photos/lock-fingerprint-module.jpg) |
 
 | 项 | 内容 |
 | --- | --- |
@@ -39,6 +45,14 @@
 | 裸板（F411 主控 + MPU6050 + 2.4G 接收 + 电源） | 装上四个 8520 空心杯电机与桨 |
 | :---: | :---: |
 | ![裸板](./photos/drone-board.jpg) | ![整机](./photos/drone-motors.jpg) |
+
+板级：主控板原理图与 PCB 独立完成（嘉立创 EDA，四轴一体板），打样后自己焊接调试。
+
+| 主控板原理图 | PCB 布局走线 | PCB 3D 预览 |
+| :---: | :---: | :---: |
+| ![原理图](./photos/drone-schematic.jpg) | ![PCB 2D](./photos/drone-pcb-2d.jpg) | ![PCB 3D](./photos/drone-pcb-3d.jpg) |
+
+实拍视频：[`photos/drone-flight.mp4`](./photos/drone-flight.mp4)（通电自检与姿态响应）
 
 - **姿态解算**：MPU6050 上电先做零偏校准（静止采样数百次取均值），否则陀螺仪积分会持续漂移；再用互补滤波 `θ = α(θ + ω·dt) + (1−α)·θ_acc`，α 取 0.98。
 - **串级 PID**：外环（角度）输出目标角速度喂给内环（角速度），内环频率约为外环的 5~8 倍。只用单环时加油门就抖，加内环后收敛明显变快。
