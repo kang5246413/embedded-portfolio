@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>康立威 · 嵌入式软件开发作品集</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root{
+    --ink:#12161b;
+    --ink-2:#454f5b;
+    --ink-3:#7a848f;
+    --line:#e3e7ec;
+    --line-2:#eef1f5;
+    --bg:#ffffff;
+    --bg-soft:#f6f8fa;
+    --accent:#0f5c8c;
+    --accent-soft:#eaf2f8;
+    --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-weight:400;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 40px}
+  a{color:var(--accent);text-decoration:none}
+
+  /* ---------- 页眉 ---------- */
+  .masthead{
+    border-bottom:1px solid var(--line);
+    background:
+      linear-gradient(180deg,#fbfcfd 0%,#ffffff 100%);
+  }
+  .masthead .wrap{padding-top:56px;padding-bottom:38px}
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);display:block}
+  h1{
+    font-size:40px;line-height:1.25;font-weight:900;letter-spacing:-.01em;
+    margin-bottom:10px;
+  }
+  h1 span{color:var(--accent)}
+  .tagline{font-size:15.5px;color:var(--ink-2);max-width:640px;margin-bottom:26px}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:8px 22px;
+    font-size:13px;color:var(--ink-3);font-family:var(--mono);
+  }
+  .meta b{color:var(--ink-2);font-weight:500}
+
+  /* ---------- 数据条 ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);margin-top:34px;
+  }
+  .stat{padding:20px 18px 4px;border-right:1px solid var(--line-2)}
+  .stat:last-child{border-right:none}
+  .stat .v{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--accent);letter-spacing:-.02em}
+  .stat .v small{font-size:13px;font-weight:400;color:var(--ink-3);margin-left:2px}
+  .stat .k{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+
+  /* ---------- 区块 ---------- */
+  section{padding:52px 0;border-bottom:1px solid var(--line-2)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+  .sec-no{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;
+    color:var(--accent);padding-top:6px;
+  }
+  h2{font-size:21px;font-weight:700;letter-spacing:.01em}
+  .sec-note{margin-left:auto;font-size:12.5px;color:var(--ink-3)}
+
+  /* ---------- 技能矩阵 ---------- */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+  .skill{background:#fff;padding:20px 18px}
+  .skill h3{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:.02em}
+  .skill ul{list-style:none;font-size:12.8px;color:var(--ink-2);line-height:1.95}
+  .skill li::before{content:"·";color:var(--accent);margin-right:6px;font-weight:700}
+
+  /* ---------- 项目 ---------- */
+  .proj{margin-bottom:44px}
+  .proj:last-child{margin-bottom:0}
+  .proj-top{display:flex;align-items:flex-start;gap:18px;margin-bottom:14px}
+  .proj-idx{
+    font-family:var(--mono);font-size:11px;color:#fff;background:var(--accent);
+    padding:3px 8px;border-radius:2px;line-height:1.5;margin-top:4px;flex:none;
+  }
+  .proj-top h3{font-size:17.5px;font-weight:700;line-height:1.45}
+  .proj-top .sub{font-size:12.5px;color:var(--ink-3);margin-top:3px;font-family:var(--mono)}
+  .proj-body{font-size:14px;color:var(--ink-2);margin-bottom:16px}
+  .proj-body p{margin-bottom:8px}
+  .proj-body b{color:var(--ink);font-weight:600}
+  .proj-body .kw{color:var(--accent);font-weight:500}
+
+  /* 框图 */
+  .flow{
+    display:flex;align-items:stretch;flex-wrap:wrap;gap:6px;
+    background:var(--bg-soft);border:1px solid var(--line-2);border-radius:4px;
+    padding:14px 14px;margin-bottom:16px;
+  }
+  .node{
+    flex:1 1 0;min-width:88px;
+    background:#fff;border:1px solid var(--line);
+    padding:9px 8px;text-align:center;border-radius:3px;
+  }
+  .node .n-t{font-size:12.3px;font-weight:600;color:var(--ink);line-height:1.4}
+  .node .n-d{font-size:10.8px;color:var(--ink-3);font-family:var(--mono);margin-top:2px}
+  .node.hl{background:var(--accent-soft);border-color:#c7dceb}
+  .node.hl .n-t{color:var(--accent)}
+  .arw{display:flex;align-items:center;justify-content:center;color:#b6c0ca;font-size:13px;flex:none;width:14px}
+
+  /* 示意图 */
+  figure.fig{margin:0 0 16px;border:1px solid var(--line-2);border-radius:4px;background:#fff;padding:10px 10px 6px}
+  figure.fig img{display:block;width:100%;height:auto;border-radius:2px}
+  figure.fig figcaption{
+    font-size:11px;color:var(--ink-3);font-family:var(--mono);
+    padding:7px 2px 2px;letter-spacing:.02em;
+  }
+
+  /* 实物与工程文件 */
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .shots.two{grid-template-columns:repeat(2,1fr)}
+  .shot{border:1px solid var(--line-2);border-radius:4px;overflow:hidden;background:#0d0f12}
+  .shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .shot.wide img{aspect-ratio:16/9}
+  .shot .cap{
+    font-size:11px;color:var(--ink-3);font-family:var(--mono);
+    padding:6px 9px 7px;background:#fff;border-top:1px solid var(--line-2);
+  }
+  .vid{border:1px solid var(--line-2);border-radius:4px;background:#0d0f12;margin-bottom:16px;overflow:hidden}
+  .vid video{display:block;width:100%;height:auto;background:#000}
+  .vid .cap{
+    font-size:11px;color:var(--ink-3);font-family:var(--mono);
+    padding:6px 9px 7px;background:#fff;border-top:1px solid var(--line-2);
+  }
+  @media (max-width:820px){
+    .shots,.shots.two{grid-template-columns:1fr 1fr}
+    .vid{grid-column:span 2}
+  }
+
+  /* 指标 */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
+  .metric{background:#fff;padding:12px 14px}
+  .metric .m{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .metric .m em{font-style:normal;color:var(--accent)}
+  .metric .l{font-size:11.5px;color:var(--ink-3);margin-top:1px}
+
+  /* ---------- 时间线（实习/竞赛） ---------- */
+  .rows{display:grid;gap:0;border-top:1px solid var(--line-2)}
+  .row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line-2)}
+  .row .when{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding-top:2px}
+  .row .what h4{font-size:14.5px;font-weight:600;margin-bottom:4px}
+  .row .what .org{font-size:12.5px;color:var(--accent);margin-bottom:6px}
+  .row .what p{font-size:13.2px;color:var(--ink-2)}
+
+  /* ---------- 页脚 ---------- */
+  footer{padding:40px 0 64px;background:var(--bg-soft);border-top:1px solid var(--line)}
+  .todo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+  .todo .box{border:1px dashed #cfd6de;border-radius:4px;padding:14px 16px;background:#fff}
+  .todo .box .t{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .todo .box .d{font-size:11.8px;color:var(--ink-3);margin-top:3px}
+  .foot-note{font-size:11.8px;color:var(--ink-3);line-height:1.9}
+  .foot-note b{color:var(--ink-2);font-weight:500}
+
+  @media (max-width:820px){
+    .wrap{padding:0 22px}
+    h1{font-size:30px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat{padding:16px 12px 4px}
+    .skills{grid-template-columns:repeat(2,1fr)}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .row{grid-template-columns:1fr;gap:6px}
+    .todo{grid-template-columns:1fr}
+    .node{min-width:76px;flex:1 1 40%}
+  }
+  @media print{
+    body{font-size:12px}
+    section{padding:26px 0;break-inside:avoid}
+    .masthead .wrap{padding-top:24px}
+    footer{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 页眉 ===== -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Portfolio · 2026</div>
+    <h1>康立威<span> / </span>嵌入式软件开发</h1>
+    <p class="tagline">
+      从裸机外设到 RTOS 任务调度，再到 Linux 应用与端侧推理——习惯先定位问题根因，再决定用哪一层技术解决。
+      下面四个项目按“问题 → 做法 → 实测指标”组织，均可现场演示。
+    </p>
+    <div class="meta">
+      <span><b>求职方向</b> 嵌入式软件开发（STM32 / RTOS / Linux）</span>
+      <span><b>院校</b> 河南财经政法大学 · 软件开发（嵌入式方向）</span>
+      <span><b>电话</b> 17630717625</span>
+      <span><b>邮箱</b> XXX@XXX.com</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v">3.79<small>/4.0</small></div><div class="k">GPA · 专业前 3%</div></div>
+      <div class="stat"><div class="v">4<small> 个</small></div><div class="k">完整嵌入式项目</div></div>
+      <div class="stat"><div class="v">1<small> 段</small></div><div class="k">企业嵌入式实习</div></div>
+      <div class="stat"><div class="v">省二</div><div class="k">蓝桥杯嵌入式组</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 能力矩阵 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><h2>能力矩阵</h2><span class="sec-note">按“能独立交付什么”归类</span></div>
+    <div class="skills">
+      <div class="skill">
+        <h3>MCU 与底层外设</h3>
+        <ul>
+          <li>STM32F103 / F411 / G431、51</li>
+          <li>GPIO / 定时器 / 外部中断</li>
+          <li>UART、I2C、SPI、ADC、PWM</li>
+          <li>输入捕获、I2S + DMA</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>RTOS 与并发</h3>
+        <ul>
+          <li>FreeRTOS 任务划分与优先级</li>
+          <li>队列 / 二值信号量 / 互斥锁</li>
+          <li>FromISR、临界区、栈水位分析</li>
+          <li>看门狗、栈溢出检测</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>Linux 与工具链</h3>
+        <ul>
+          <li>C 多线程、socket、termios</li>
+          <li>arm-linux-gnueabihf 交叉编译</li>
+          <li>Makefile 构建与板端部署</li>
+          <li>Git、逻辑分析仪、示波器</li>
+        </ul>
+      </div>
+      <div class="skill">
+        <h3>控制与端侧算法</h3>
+        <ul>
+          <li>串级 / 增量式 PID、积分限幅</li>
+          <li>互补滤波姿态解算、电机混控</li>
+          <li>模型 int8 量化与 CMSIS-NN</li>
+          <li>内存池重排、定点化调优</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 项目 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">02</span><h2>项目</h2><span class="sec-note">按时间倒序 · 指标为自测口径</span></div>
+
+    <!-- 01 -->
+    <article class="proj">
+      <div class="proj-top">
+        <span class="proj-idx">01</span>
+        <div>
+          <h3>基于 TinyML 的离线语音唤醒门锁</h3>
+          <div class="sub">STM32F411 · 独立开发 · 2026.12 – 至今</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p><b>问题：</b>按键与密码输入是门锁唯一的交互入口，戴手套或双手持物时几乎无法操作；而云端语音方案依赖网络，断网即失效，且隐私数据外传。</p>
+        <p><b>做法：</b>把关键词唤醒模型 <span class="kw">int8 量化</span> 后直接部署在 MCU 上，唤醒词与声纹校验全部本地完成。受限于 <span class="kw">128 KB RAM</span>，重排张量内存池、复用中间激活缓冲，并用 CMSIS-NN 替换卷积与全连接算子；推理拆成分片放进低优先级任务，避免抢占按键扫描。</p>
+        <p><b>取舍：</b>不做“无限词表”，只识别 1 个唤醒词 + 3 个指令词；唤醒失败 3 秒内自动回落到按键密码，保证任何情况下都能进门。</p>
+      </div>
+      <figure class="fig">
+        <img src="docs/fig-tinyml.png" alt="端侧语音唤醒数据流示意图">
+        <figcaption>图 1　端侧语音唤醒数据流（结构示意图，非实物照片）</figcaption>
+      </figure>
+      <div class="metrics">
+        <div class="metric"><div class="m">24<em> KB</em></div><div class="l">模型体积（原 82 KB）</div></div>
+        <div class="metric"><div class="m">46<em> KB</em></div><div class="l">峰值内存占用</div></div>
+        <div class="metric"><div class="m">14<em> ms</em></div><div class="l">单帧推理（帧长 40 ms）</div></div>
+        <div class="metric"><div class="m">0.6<em> 次/24h</em></div><div class="l">静音环境误唤醒</div></div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="proj">
+      <div class="proj-top">
+        <span class="proj-idx">02</span>
+        <div>
+          <h3>基于 FreeRTOS 的智能门锁系统</h3>
+          <div class="sub">STM32F103 · 独立开发 · 2025.06 – 2025.09</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p><b>问题：</b>原方案单线程轮询，OLED 刷新与 EEPROM 写入期间按键完全失效，实测响应 120 ms；多任务访问同一条 I2C 总线，8 小时出现约 5 次花屏。</p>
+        <p><b>做法：</b>按截止时间把系统拆成按键扫描、密码校验、门锁驱动、显示刷新 4 个任务并排序优先级（按键 &gt; 校验 &gt; 驱动 &gt; 显示），阻塞式延时全部换成 <span class="kw">vTaskDelay</span>；按键中断内只用 <span class="kw">FromISR</span> 释放二值信号量唤醒扫描任务，校验结果通过队列交给驱动任务；I2C 总线加互斥锁与临界区保护。最后用 <span class="kw">uxTaskGetStackHighWaterMark</span> 逐任务测峰值栈深，回收冗余栈空间。</p>
+      </div>
+      <figure class="fig">
+        <img src="docs/fig-rtos-timing.png" alt="门锁任务时序与同步示意图">
+        <figcaption>图 2　任务时序与同步（逻辑分析仪口径的时序示意）</figcaption>
+      </figure>
+      <div class="shots">
+        <div class="shot">
+          <img src="photos/lock-prototype.jpg" alt="门锁样机整体">
+          <div class="cap">样机整体：指纹头 + 矩阵键盘 + 电磁锁 + OLED</div>
+        </div>
+        <div class="shot">
+          <img src="photos/lock-assembled.jpg" alt="门锁整机调试台">
+          <div class="cap">整机联调台：主控板、键盘排线、电磁锁与指纹模块</div>
+        </div>
+        <div class="shot">
+          <img src="photos/lock-fingerprint-module.jpg" alt="AS608 指纹模块单独标定">
+          <div class="cap">AS608 指纹模块单独标定（串口握手与压合测试）</div>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="m">120<em> → </em>8 ms</div><div class="l">按键响应</div></div>
+        <div class="metric"><div class="m">5<em> → </em>0</div><div class="l">8 小时花屏次数</div></div>
+        <div class="metric"><div class="m">9.6<em> → </em>7.2 KB</div><div class="l">RAM 占用</div></div>
+        <div class="metric"><div class="m">72<em> h</em></div><div class="l">老化测试零复位</div></div>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="proj">
+      <div class="proj-top">
+        <span class="proj-idx">03</span>
+        <div>
+          <h3>基于 STM32 的四旋翼飞行器</h3>
+          <div class="sub">STM32F411 · 飞控软件 + 主控板硬件 · 2025.09 – 2025.12</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p><b>问题：</b>MPU6050 上电零偏不一致导致起飞即偏航；单一滤波器无法同时抑制加速度计的低频漂移和电机振动引入的高频噪声。</p>
+        <p><b>做法：</b>上电静止校准取零偏；利用“加速度计低频可信、陀螺仪高频可信”的互补特性做 <span class="kw">互补滤波</span> 解算姿态角。控制采用串级 PID：外环角度、内环角速度，内环执行频率高于外环；输出经电机混控矩阵分配到 4 路电调。针对振动噪声做减震 + 滤波参数整定，并补上解锁保护、低压报警和失控保护。</p>
+        <p><b>板级：</b>主控板原理图与 PCB 独立完成（嘉立创 EDA，四轴一体板、电机座与机臂同板），含 STM32F103 最小系统、电源与电池检测、按键/指示灯、调试串口与传感器接口；打样后自行焊接调试。</p>
+      </div>
+      <figure class="fig">
+        <img src="docs/fig-pid.png" alt="串级 PID 控制结构示意图">
+        <figcaption>图 3　串级 PID 控制结构（角度外环 + 角速度内环）</figcaption>
+      </figure>
+      <div class="shots">
+        <div class="shot wide">
+          <img src="photos/drone-schematic.jpg" alt="主控板原理图">
+          <div class="cap">主控板原理图（分模块绘制：MCU / 电源 / 传感器 / 通信 / 执行）</div>
+        </div>
+        <div class="shot wide">
+          <img src="photos/drone-pcb-2d.jpg" alt="PCB 布局与走线">
+          <div class="cap">PCB 布局与走线（四轴一体板，电机座沉金焊盘）</div>
+        </div>
+        <div class="shot wide">
+          <img src="photos/drone-pcb-3d.jpg" alt="PCB 3D 预览">
+          <div class="cap">PCB 3D 预览（打样前检查器件干涉与丝印）</div>
+        </div>
+      </div>
+      <div class="vid">
+        <video controls preload="metadata" playsinline
+               src="photos/drone-flight.mp4"></video>
+        <div class="cap">实拍：飞行器通电自检与姿态响应</div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="m">5 / 10<em> ms</em></div><div class="l">解算 / 控制周期</div></div>
+        <div class="metric"><div class="m">±8<em> → </em>±2 °/s</div><div class="l">悬停角速度波动</div></div>
+        <div class="metric"><div class="m">≤1.5<em> m/3min</em></div><div class="l">定点漂移</div></div>
+        <div class="metric"><div class="m">&lt;200<em> ms</em></div><div class="l">失控保护响应</div></div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="proj">
+      <div class="proj-top">
+        <span class="proj-idx">04</span>
+        <div>
+          <h3>基于 Linux 的嵌入式数据网关</h3>
+          <div class="sub">ARM Linux · 独立开发 · 2026.10 – 至今</div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p><b>问题：</b>STM32 采集的数据要送到云端，但串口读到的字节流存在粘包与半包；网络不稳定时直接上报会丢数据。</p>
+        <p><b>做法：</b>用 <span class="kw">termios</span> 配置串口原始模式，收数线程配合环形缓冲区分段缓存，工作线程按帧解析；采用生产者-消费者模型（互斥锁 + 条件变量）解耦收发，避免阻塞丢帧。UDP 周期上报结构化数据，断网时本地按序缓存，恢复后按序号补发。Makefile 管理交叉编译与板端部署。</p>
+      </div>
+      <figure class="fig">
+        <img src="docs/fig-gateway.png" alt="网关上报与断网补发示意图">
+        <figcaption>图 4　上报链路与断网补发（通信过程示意）</figcaption>
+      </figure>
+      <div class="metrics">
+        <div class="metric"><div class="m">0.2<em> %</em></div><div class="l">丢包率（115200 bps）</div></div>
+        <div class="metric"><div class="m">&lt;300<em> ms</em></div><div class="l">端到端时延</div></div>
+        <div class="metric"><div class="m">100<em> %</em></div><div class="l">断网 10 分钟补发完整率</div></div>
+        <div class="metric"><div class="m">168<em> h</em></div><div class="l">连续运行无重启</div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 实习与竞赛 ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">03</span><h2>实习与竞赛</h2></div>
+    <div class="rows">
+      <div class="row">
+        <div class="when">2026.06 – 2026.09</div>
+        <div class="what">
+          <h4>嵌入式开发实习生</h4>
+          <div class="org">北京风云气象科技发展有限公司 · 气象观测终端</div>
+          <p>负责温湿度、气压传感器的驱动与时序校准、Modbus 解析及 UART 上报；用逻辑分析仪抓波形、示波器测电平，定位出波特率分频偏差与收发端电平不匹配两处根因。单台终端日均上报 8640 条报文，丢帧率由 3.5% 降至 0.4%。</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2025.04</div>
+        <div class="what">
+          <h4>第十六届蓝桥杯 · 嵌入式设计与开发（省赛）</h4>
+          <div class="org">CT117E-M4 平台（STM32G431RBT6）· 5 小时封闭个人赛</div>
+          <p>现场完成双通道 ADC 采集、PWM 输出与参数换算、输入捕获测频、LCD 三页面切换、4 键短按/长按状态机，以及“锁定后输出冻结”逻辑；测频相对误差 ≤0.5%。获省赛二等奖。</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2024 – 2025</div>
+        <div class="what">
+          <h4>校内 AI 设计大赛金奖（第 1 名）· 中原黑客松校赛一等奖</h4>
+          <div class="org">团队赛 · 负责嵌入式端实现</div>
+          <p>连续两年获校一等奖学金、二等奖学金与“三好学生”；CET-6、计算机二级、软考中级。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap">
+    <div class="todo">
+      <div class="box"><div class="t">GitHub 仓库</div><div class="d">每个项目一份 README + 关键代码，待补充链接</div></div>
+      <div class="box"><div class="t">门锁 / 网关演示视频</div><div class="d">飞控已附实拍视频；门锁按键响应与网关断网补发待补</div></div>
+      <div class="box"><div class="t">原理图与 PCB 源文件</div><div class="d">飞控主控板已含原理图与 PCB；门锁板待补</div></div>
+    </div>
+    <p class="foot-note">
+      <b>说明：</b>本页指标均为自测数据，测量方法为串口打点 / 逻辑分析仪抓时序 / 长时间跑测日志统计；标注“示意”的图为按实际架构绘制的结构图，其余照片与视频为自摄实拍。部分版本仍在迭代，实测值以最新记录为准。<br>
+      康立威 · 嵌入式软件开发 · 2026
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
